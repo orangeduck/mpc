@@ -96,6 +96,20 @@ void test_regex_range(void) {
 
 }
 
+void test_regex_range_high_bit(void) {
+
+  /* Regression test: character class ranges ending in a byte >= 0x80 used to
+   * wrap around when converted to size_t and loop almost forever. */
+  mpc_parser_t *re0 = mpc_re("[?-\xff]");
+
+  PT_ASSERT(regex_test_pass(re0, "@", "@"));
+  PT_ASSERT(regex_test_pass(re0, "\xff", "\xff"));
+  PT_ASSERT(regex_test_fail(re0, ">", ">"));
+
+  mpc_delete(re0);
+
+}
+
 void test_regex_string(void) {
 
   mpc_parser_t *re0 = mpc_re("\"(\\\\.|[^\"])*\"");
@@ -172,6 +186,7 @@ void test_regex_dotall(void) {
 void suite_regex(void) {
   pt_add_test(test_regex_basic, "Test Regex Basic", "Suite Regex");
   pt_add_test(test_regex_range, "Test Regex Range", "Suite Regex");
+  pt_add_test(test_regex_range_high_bit, "Test Regex Range High Bit", "Suite Regex");
   pt_add_test(test_regex_string, "Test Regex String", "Suite Regex");
   pt_add_test(test_regex_lisp_comment, "Test Regex Lisp Comment", "Suite Regex");
   pt_add_test(test_regex_boundary, "Test Regex Boundary", "Suite Regex");

@@ -2384,9 +2384,9 @@ static mpc_val_t *mpcf_re_range(mpc_val_t *x) {
           range = realloc(range, strlen(range) + strlen("-") + 1);
           strcat(range, "-");
       } else {
-        start = s[i-1]+1;
-        end = s[i+1]-1;
-        for (j = start; j <= end; j++) {
+        start = (unsigned char)s[i-1] + 1;
+        end = (unsigned char)s[i+1];
+        for (j = start; j < end; j++) {
           range = realloc(range, strlen(range) + 1 + 1 + 1);
           range[strlen(range) + 1] = '\0';
           range[strlen(range) + 0] = (char)j;
